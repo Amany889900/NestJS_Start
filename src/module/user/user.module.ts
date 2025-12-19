@@ -7,12 +7,14 @@ import { JwtModule, JwtService } from "@nestjs/jwt";
 import { TokenService } from "src/common/service/token.service";
 import { AuthenticationMiddleware, tokenType } from "src/common/middleware";
 import { TokenTypeEnum } from "src/common";
+import { S3Service } from "src/common/service/s3.service";
+
 
 @Module({
     imports:[UserModel,OtpModel],
 
 controllers:[UserController],
-    providers:[UserService,UserRepo,OtpRepo,JwtService,TokenService],
+    providers:[UserService,UserRepo,OtpRepo,JwtService,TokenService,S3Service],
     exports:[]
 })
 export class UserModule{

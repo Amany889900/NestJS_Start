@@ -72,4 +72,12 @@ export class DBRepo<TDocument>{
     async deleteOne(filter: RootFilterQuery<TDocument>): Promise<DeleteResult> {
         return this.model.deleteOne(filter);
     }
+
+    async findOneAndDelete(
+  filter: RootFilterQuery<TDocument>,
+  options?: QueryOptions<TDocument>
+): Promise<HydratedDocument<TDocument> | null> {
+  return this.model.findOneAndDelete(filter, options);
+}
+
 }

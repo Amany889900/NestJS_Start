@@ -8,6 +8,7 @@ import { emailTemplate, generateOTP, GenerateToken, sendEmail } from "src/common
 import { OtpRepo } from './../../DB/repositories/otp.repo';
 import { Compare } from "src/common/hash/CompareHash";
 import { TokenService } from "src/common/service/token.service";
+import { S3Service } from "src/common/service/s3.service";
 
 
 @Injectable()
@@ -15,6 +16,7 @@ export class UserService {
     constructor(private readonly userRepo:UserRepo,
         private readonly otpRepo:OtpRepo,
         private tokenService:TokenService,
+        private readonly s3Service: S3Service
     ) {}
 
     private async sendOtp(userId:Types.ObjectId){
@@ -106,6 +108,11 @@ export class UserService {
     }
 
    
-
+   uploadFile(file:Express.Multer.File, user: HUserDocument) {
+      return this.s3Service.uploadFile({
+        file,
+        path: `users/${user._id}`
+      })
+   }
 
 }

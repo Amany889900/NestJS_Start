@@ -1,5 +1,5 @@
 import { MongooseModule, Prop, Schema, SchemaFactory, Virtual } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import { HydratedDocument, Types } from "mongoose";
 import { UserGender, UserProvider, UserRole } from "src/common/enums";
 import { GenerateHash } from "src/common/hash/GenerateHash";
 import type { HOtpDocument } from "./otp.model";
@@ -41,6 +41,9 @@ export class User{
     
     @Virtual()
     otp:HOtpDocument;
+
+    @Prop({type:[{type:Types.ObjectId,ref:'Product'}]})
+    wishList:Types.ObjectId[]
 }
 
 export const UserSchema=SchemaFactory.createForClass(User);

@@ -1,3 +1,6 @@
 export * from "./db.repo"
 export * from "./user.repo"
 export * from "./otp.repo"
+export * from "./product.repo"
+export * from "./cart.repo"
+export * from "./coupon.repo"
