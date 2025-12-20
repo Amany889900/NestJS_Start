@@ -97,7 +97,10 @@ export class BrandController {
 
     @Get()
     async getAllBrands(@Query() query:QueryDto){
-        const {currentPage, countDocuments,numOfPages,docs} = await this.brandService.getAllBrands(query)
-        return {message:"done", currentPage, countDocuments,numOfPages,docs};
+        // const {currentPage, countDocuments,numOfPages,docs} = await this.brandService.getAllBrands(query)
+        // return {message:"done", currentPage, countDocuments,numOfPages,docs};
+        const brands = await this.brandService.getAllBrands(query);
+        return {message:"done", brands};
+
     }
 }

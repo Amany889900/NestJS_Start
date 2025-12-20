@@ -7,6 +7,7 @@ import { S3Service } from 'src/common/service/s3.service';
 import { Types } from 'mongoose';
 import { CategoryRepo } from 'src/DB/repositories/category.repo';
 import { CreateCartDto, paramDto, updateQuantityDto } from './cart.dto';
+import { SocketGateway } from '../gateway/socket.gateway';
 
 
 @Injectable()
@@ -16,7 +17,8 @@ export class CartService {
         private readonly categoryRepo: CategoryRepo,
         private readonly brandRepo: BrandRepo,
         private readonly cartRepo: CartRepo,
-        private readonly s3Service: S3Service
+        private readonly s3Service: S3Service,
+        private readonly SocketGateway: SocketGateway
 
     ){}
 
@@ -57,6 +59,8 @@ export class CartService {
         quantity,
         finalPrice: product.price
        })
+
+       this.SocketGateway.handleProductQuantityChange(productId,quantity)
 
        await cart.save()
        return cart

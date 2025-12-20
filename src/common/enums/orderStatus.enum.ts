@@ -1,0 +1,8 @@
+export enum OrderStatusEnum{
+   PENDING="PENDING",
+   PAID="PAID",
+   PLACED="PLACED",
+   DELIVERED="DELIVERED",
+   CANCELED="CANCELED",
+   REFUNDED="REFUNDED"
+}

@@ -1,15 +1,18 @@
-import { ConflictException, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
+import { ConflictException, Inject, Injectable, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 import { CreateBrandDto, QueryDto, updateBrandDto } from './brand.dto';
 import type { HUserDocument} from 'src/DB';
 import { BrandRepo } from 'src/DB/repositories/brand.repo';
 import { S3Service } from 'src/common/service/s3.service';
 import { Types } from 'mongoose';
+import { CACHE_MANAGER, Cache } from '@nestjs/cache-manager';
+
 
 @Injectable()
 export class BrandService {
     constructor(
         private readonly brandRepo: BrandRepo,
-        private readonly s3Service: S3Service
+        private readonly s3Service: S3Service,
+        @Inject(CACHE_MANAGER) private cacheManager: Cache
 
     ){}
 
@@ -144,16 +147,25 @@ export class BrandService {
 
     async getAllBrands(query:QueryDto){
 
-        const {page=1,limit=2,search} = query;
-        const {currentPage, countDocuments,numOfPages,docs} = await this.brandRepo.paginate({
-            filter:{
-                ...(search?{$or:[
-                    {name:{$regex:search, $options:"i"}},
-                    {slogan:{$regex:search, $options:"i"}}]}:{})
-            },
-            query:{page,limit}
-            })
+        // const {page=1,limit=2,search} = query;
+        // const {currentPage, countDocuments,numOfPages,docs} = await this.brandRepo.paginate({
+        //     filter:{
+        //         ...(search?{$or:[
+        //             {name:{$regex:search, $options:"i"}},
+        //             {slogan:{$regex:search, $options:"i"}}]}:{})
+        //     },
+        //     query:{page,limit}
+        //     })
 
-        return {currentPage, countDocuments,numOfPages,docs};
+        // return {currentPage, countDocuments,numOfPages,docs};
+
+        let brands = await this.cacheManager.get("brands")
+
+        if(!brands){
+            console.log("ay haga")
+            brands = await this.brandRepo.find({filter:{}})
+            await this.cacheManager.set("brands",brands,10000)
+        }
+        return brands
     }
 }

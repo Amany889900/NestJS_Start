@@ -22,11 +22,12 @@ export class AuthenticationGuard implements CanActivate {
         authorization = req.headers.authorization;
 
     }
-    // else if(context.getType() === 'ws'){
+    else if(context.getType() === 'ws'){
+       req = context.switchToWs().getClient();
+       authorization = req.handshake.headers.authorization;
+    }else if(context.getType() === 'rpc'){
 
-    // }else if(context.getType() === 'rpc'){
-
-    // }
+    }
 
      try {
          const [prefix,token] = authorization?.split(" ") || []; // hnst8na 3nd el condition el fo2

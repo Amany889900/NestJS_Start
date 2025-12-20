@@ -15,10 +15,11 @@ import { ProductService } from '../product/product.service';
 import { CartService } from './cart.service';
 import { CategoryService } from '../category/category.service';
 import { UserService } from '../user/user.service';
+import { SocketGateway } from '../gateway/socket.gateway';
 
 @Module({
   imports:[UserModel,BrandModel,ProductModel,CategoryModel,CartModel,OtpModel],
   controllers: [CartController],
-  providers: [BrandService,TokenService,JwtService,UserRepo,BrandRepo,S3Service,ProductRepo,ProductService,CategoryRepo,CartService,CartRepo,CategoryService,UserService,OtpRepo]
+  providers: [BrandService,TokenService,JwtService,UserRepo,BrandRepo,S3Service,ProductRepo,ProductService,CategoryRepo,CartService,CartRepo,CategoryService,UserService,OtpRepo,SocketGateway]
 })
 export class CartModule {}

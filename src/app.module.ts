@@ -11,7 +11,9 @@ import { CategoryModule } from './module/category/category.module';
 import { ProductModule } from './module/product/product.module';
 import { CartModule } from './module/cart/cart.module';
 import { CouponModule } from './module/coupon/coupon.module';
-
+import { OrderModule } from './module/order/order.module';
+import { GatewayModule } from './module/gateway/gateway.module';
+import { CacheModule } from '@nestjs/cache-manager';
 @Module({
   imports: [UserModule,
     BrandModule,
@@ -19,6 +21,12 @@ import { CouponModule } from './module/coupon/coupon.module';
     ProductModule,
     CartModule,
     CouponModule,
+    OrderModule,
+    GatewayModule,
+    CacheModule.register({
+      isGlobal:true,
+      ttl:5000
+    }),
  ConfigModule.forRoot({envFilePath: 'config/.env', isGlobal: true}),
  MongooseModule.forRoot(process.env.MONGO_URL as string, {
 
